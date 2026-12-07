@@ -77,6 +77,8 @@ CI (`.github/workflows/ci.yml`) runs all of these on every push.
 4. **Vercel** (frontend): import the repo, set the root directory to `frontend` and `VITE_API_URL` to the Render URL. Add the Vercel URL to `FINLENS_ALLOWED_ORIGINS` on Render.
 5. Set `FINLENS_ACCESS_TOKEN` (demo visitors) and `FINLENS_REVIEWER_TOKEN` (review and eval pages).
 
+**Data on cloud hosts.** Yahoo and SEC often refuse requests from shared cloud servers such as Render's free tier. Add a free `FINNHUB_API_KEY` (live prices, any US ticker) and/or `FMP_API_KEY` (prices, price history and 5 years of statements for a limited symbol list) on Render, and the API falls back to them automatically. The source line under each number shows which provider supplied it.
+
 Keys go in `.env` files and dashboard settings only. `.env` is git-ignored.
 
 ## Assumptions to check

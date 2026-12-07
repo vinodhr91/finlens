@@ -29,6 +29,8 @@ def _csv(name: str, default: str) -> list[str]:
 @dataclass(frozen=True)
 class Settings:
     sec_user_agent: str = field(default_factory=lambda: os.getenv("SEC_USER_AGENT", ""))
+    fmp_api_key: str = field(default_factory=lambda: os.getenv("FMP_API_KEY", ""))
+    finnhub_api_key: str = field(default_factory=lambda: os.getenv("FINNHUB_API_KEY", ""))
     database_url: str = field(default_factory=lambda: os.getenv("DATABASE_URL", "sqlite:///./finlens.db"))
     qdrant_url: str = field(default_factory=lambda: os.getenv("QDRANT_URL", ""))
     qdrant_api_key: str = field(default_factory=lambda: os.getenv("QDRANT_API_KEY", ""))

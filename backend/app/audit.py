@@ -44,6 +44,11 @@ def compute_metrics(s: FinancialSnapshot) -> dict[str, MetricValue]:
         "ocf_to_ebitda": m.ocf_to_ebitda(rec),
         "cfo_to_profit": m.cumulative_cfo_to_profit(a, 10),
     }
+    fin = s.sources.get("financials", "")
+    if fin and not fin.startswith("SEC"):  # label numbers with the source actually used
+        label = "FMP statements" if "Modeling Prep" in fin else fin
+        for v in out.values():
+            v.source = v.source.replace(m.SEC, label)
     return out
 
 
