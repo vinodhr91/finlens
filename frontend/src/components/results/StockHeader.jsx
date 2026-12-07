@@ -18,7 +18,7 @@ export default function StockHeader({ header, lens }) {
           <span className="text-base text-slate-300">{header.company_name}</span>
         </div>
         <div className="mt-1 text-[13px] text-slate-400">
-          {[header.sector, header.exchange].filter(Boolean).join(' · ')} · Price {header.price.period.charAt(0).toLowerCase() + header.price.period.slice(1)}
+          {[header.sector, header.exchange, `Price ${header.price.period.charAt(0).toLowerCase()}${header.price.period.slice(1)}`].filter(Boolean).join(' · ')}
         </div>
       </div>
       <Stat label="Price (USD)" metric={header.price} />
