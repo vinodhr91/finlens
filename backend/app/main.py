@@ -7,6 +7,7 @@ import re
 from contextlib import asynccontextmanager
 from typing import Iterator, Literal
 
+import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
@@ -95,9 +96,15 @@ def audit(ticker: str, lens: Literal["all", "graham", "dorsey", "lynch", "mukher
             snap = provider.get(t, mode)
         except (SecError, MarketError) as exc:
             raise HTTPException(404, str(exc)) from exc
+        except httpx.HTTPStatusError as exc:
+            log.exception("data fetch failed")
+            host = exc.request.url.host
+            code = exc.response.status_code
+            hint = " (SEC is refusing this server; check SEC_USER_AGENT or the host's IP)" if code in (403, 429) and "sec.gov" in host else ""
+            raise HTTPException(502, f"Data source {host} answered HTTP {code}{hint}") from exc
         except Exception as exc:
             log.exception("data fetch failed")
-            raise HTTPException(502, f"Market data source unavailable: {type(exc).__name__}") from exc
+            raise HTTPException(502, f"Market data source unavailable: {type(exc).__name__}: {str(exc)[:160]}") from exc
         if not snap.annual:
             raise HTTPException(404, f"No 10-K financial data found for {t}")
         repo.cache_put(db, snap)

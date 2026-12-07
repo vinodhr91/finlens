@@ -5,6 +5,7 @@ SEC requires a descriptive User-Agent (set SEC_USER_AGENT) and allows up to
 """
 from __future__ import annotations
 
+import time
 from datetime import date
 from functools import lru_cache
 from typing import Any, Optional
@@ -55,26 +56,45 @@ def _client() -> httpx.Client:
     return httpx.Client(headers={"User-Agent": settings.sec_user_agent, "Accept-Encoding": "gzip"}, timeout=20)
 
 
+# Used only if SEC's ticker list (www.sec.gov, which blocks some cloud hosts) can't be fetched.
+# The company name shown in the app comes back from SEC with the facts, so a wrong entry would be visible.
+KNOWN_CIKS = {"AAPL": 320193, "MSFT": 789019, "TSLA": 1318605, "NVDA": 1045810,
+              "AMZN": 1018724, "GOOGL": 1652044, "GOOG": 1652044, "META": 1326801}
+
+
+def _get(url: str) -> httpx.Response:
+    """GET with a short retry on rate limits and transient server errors."""
+    with _client() as c:
+        for attempt in range(3):
+            r = c.get(url)
+            if r.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
+                r.raise_for_status()
+                return r
+            time.sleep(1.5 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
 @lru_cache(maxsize=1)
 def _ticker_map() -> dict[str, int]:
-    with _client() as c:
-        r = c.get(TICKERS_URL)
-        r.raise_for_status()
+    r = _get(TICKERS_URL)
     return {row["ticker"].upper(): int(row["cik_str"]) for row in r.json().values()}
 
 
 def cik_for(ticker: str) -> int:
-    cik = _ticker_map().get(ticker.upper().replace(".", "-"))
+    t = ticker.upper().replace(".", "-")
+    try:
+        cik = _ticker_map().get(t)
+    except httpx.HTTPError:
+        cik = KNOWN_CIKS.get(t)
+        if cik is None:
+            raise
     if cik is None:
         raise SecError(f"Ticker {ticker} not found in SEC's company list")
     return cik
 
 
 def fetch_company_facts(ticker: str) -> dict[str, Any]:
-    with _client() as c:
-        r = c.get(FACTS_URL.format(cik=cik_for(ticker)))
-        r.raise_for_status()
-        return r.json()
+    return _get(FACTS_URL.format(cik=cik_for(ticker))).json()
 
 
 # ---------- parsing (pure, unit-tested with fixtures) ----------
