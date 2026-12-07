@@ -18,6 +18,8 @@ class LiveProvider:
         quote = market.fetch_quote(ticker, lag_days=settings.education_lag_days if mode == "education" else None)
         facts = sec_edgar.fetch_company_facts(ticker)
         annual = sec_edgar.parse_annual_records(facts)
+        if not quote.company_name:
+            quote.company_name = facts.get("entityName") or ticker.upper()
         if not quote.shares_outstanding:
             quote.shares_outstanding = sec_edgar.shares_outstanding(facts)
         return FinancialSnapshot(
