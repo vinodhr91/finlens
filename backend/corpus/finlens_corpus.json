@@ -1,0 +1,140 @@
+{
+ "name": "FinLens Curated Investing Frameworks Corpus",
+ "supplied_by": "project owner",
+ "notes": "Chunks are the owner's summaries of each book, not verbatim quotes, and are labelled as such in the UI. 'source_text' is exactly as supplied. 'display_text' is what the app shows; it differs only where 'softened' is true, where wording was softened to keep advisory or evaluative language out of the UI, or condensed to fit a card. Edit this file and re-run scripts/ingest_corpus.py to change the corpus.",
+ "compliance_note": "All entries represent educational principles and historical reference baselines from published investment literature. They are strictly non-advisory and must never be used to generate buy/sell recommendations, composite scores, or evaluative status labels.",
+ "chunks": [
+  {
+   "id": "graham-1.1",
+   "lens": "graham",
+   "book": "The Intelligent Investor",
+   "title": "Valuation & Price-to-Earnings Baseline",
+   "metric_focus": "Trailing P/E Ratio & Price-to-Book (P/B)",
+   "baseline": "Current P/E Ratio ≤ 15.0x (or P/E × P/B ≤ 22.5)",
+   "source_text": "Graham emphasizes paying a price anchored in demonstrated past earnings rather than optimistic future projections. A moderate earnings multiple provides a structural cushion against unforeseen business setbacks or market contractions.",
+   "display_text": "Graham emphasizes paying a price anchored in demonstrated past earnings rather than optimistic future projections. A moderate earnings multiple provides a structural cushion against unforeseen business setbacks or market contractions.",
+   "softened": false
+  },
+  {
+   "id": "graham-1.2",
+   "lens": "graham",
+   "book": "The Intelligent Investor",
+   "title": "Balance Sheet Solvency & Debt Guardrail",
+   "metric_focus": "Debt-to-Equity (D/E) & Current Ratio",
+   "baseline": "Debt-to-Equity ≤ 0.50x; Current Ratio ≥ 2.0x",
+   "source_text": "For industrial and non-financial enterprises, conservative leverage ensures the business can withstand economic downturns without dilution or distress. Working capital should comfortably cover short-term liabilities.",
+   "display_text": "For industrial and non-financial enterprises, conservative leverage ensures the business can withstand economic downturns without dilution or distress. Working capital should comfortably cover short-term liabilities.",
+   "softened": false
+  },
+  {
+   "id": "graham-1.3",
+   "lens": "graham",
+   "book": "The Intelligent Investor",
+   "title": "Earnings Continuity & Dividend Track Record",
+   "metric_focus": "10-Year Earnings Stability",
+   "baseline": "Zero net-loss years over the past decade",
+   "source_text": "Defensive analysis prioritizes enterprises with an uninterrupted record of positive earnings across full economic cycles rather than cyclical turnarounds.",
+   "display_text": "Defensive analysis prioritizes enterprises with an uninterrupted record of positive earnings across full economic cycles rather than cyclical turnarounds.",
+   "softened": false
+  },
+  {
+   "id": "dorsey-2.1",
+   "lens": "dorsey",
+   "book": "The Five Rules for Successful Stock Investing",
+   "title": "The Five Core Rules Overview",
+   "metric_focus": "Holistic Fundamental Discipline",
+   "baseline": "Qualitative Moat + Cash Flow Verification",
+   "source_text": "Dorsey's five foundational rules are: (1) Do your homework, (2) Find economic moats, (3) Have a margin of safety, (4) Hold for the long haul, and (5) Know when to sell (based on fundamental thesis erosion, not price fluctuations).",
+   "display_text": "Dorsey's five foundational rules are: (1) do your homework, (2) find economic moats, (3) have a margin of safety, (4) take a long-term view, and (5) revisit the thesis when the fundamentals change, not when the price moves.",
+   "softened": true
+  },
+  {
+   "id": "dorsey-2.2",
+   "lens": "dorsey",
+   "book": "The Five Rules for Successful Stock Investing",
+   "title": "Identifying Economic Moats (4 Structural Sources)",
+   "metric_focus": "Operating Margin & Return on Equity (ROE)",
+   "baseline": "Consistent ROE ≥ 15.0% and stable/expanding Operating Margins",
+   "source_text": "Excess returns attract competition. Durable competitive advantages stem from four structural sources disclosed in company filings: Intangible Assets (patents, brands, or regulatory licenses that allow pricing power); High Switching Costs (operational, financial, or data migration friction that keeps customers locked in); Network Effect (product value that increases as more users join the ecosystem); Cost Advantage (structural scale, process, or location advantages that competitors cannot easily replicate).",
+   "display_text": "Excess returns attract competition. Durable competitive advantages stem from four structural sources disclosed in company filings: intangible assets, high switching costs, network effects and cost advantages.",
+   "softened": true
+  },
+  {
+   "id": "dorsey-2.3",
+   "lens": "dorsey",
+   "book": "The Five Rules for Successful Stock Investing",
+   "title": "Free Cash Flow & Balance Sheet Health",
+   "metric_focus": "Free Cash Flow (FCF) to Net Income / Revenue",
+   "baseline": "FCF / Sales ≥ 5.0% (consistent cash conversion)",
+   "source_text": "Accounting earnings can be distorted by accruals; true business quality is verified when operating cash flow consistently exceeds capital expenditures, allowing self-funded growth without heavy debt.",
+   "display_text": "Accounting earnings can be distorted by accruals; true business quality is verified when operating cash flow consistently exceeds capital expenditures, allowing self-funded growth without heavy debt.",
+   "softened": false
+  },
+  {
+   "id": "lynch-3.1",
+   "lens": "lynch",
+   "book": "One Up On Wall Street",
+   "title": "The PEG Ratio Baseline",
+   "metric_focus": "Price/Earnings-to-Growth (PEG) Ratio",
+   "baseline": "PEG Ratio < 1.0x (Valuation aligned with earnings growth)",
+   "source_text": "Lynch evaluates whether a stock's P/E multiple is proportional to its long-term annual EPS growth rate (factoring in dividend yield). A P/E equal to half the growth rate indicates a low valuation relative to expansion speed.",
+   "display_text": "Lynch compares a stock's P/E multiple with its long-term annual EPS growth rate (factoring in dividend yield). In his framing, a P/E equal to half the growth rate is a PEG of 0.5.",
+   "softened": true
+  },
+  {
+   "id": "lynch-3.2",
+   "lens": "lynch",
+   "book": "One Up On Wall Street",
+   "title": "Six Business Categories",
+   "metric_focus": "Revenue & EPS Growth Rate Classification",
+   "baseline": "Stalwarts: EPS growth 10%–12%/yr · Fast Growers: 20%–25%+/yr · Slow Growers, Cyclicals, Turnarounds, Asset Plays",
+   "source_text": "Different types of businesses require different benchmark expectations; a 12% growth rate represents strong execution for a massive Stalwart but deceleration for a small Fast Grower.",
+   "display_text": "Different types of businesses carry different benchmark expectations; a 12% growth rate means something different for a large Stalwart than for a small Fast Grower.",
+   "softened": true
+  },
+  {
+   "id": "lynch-3.3",
+   "lens": "lynch",
+   "book": "One Up On Wall Street",
+   "title": "Inventory & Balance Sheet Check",
+   "metric_focus": "Cash-to-Debt Position & Inventory Growth vs. Sales Growth",
+   "baseline": "Inventory growth ≤ Sales growth; Net cash cushion preferred",
+   "source_text": "Rising inventories outpacing revenue growth often signal slowing demand and impending margin compression.",
+   "display_text": "Rising inventories outpacing revenue growth often signal slowing demand and impending margin compression.",
+   "softened": false
+  },
+  {
+   "id": "mukherjea-4.1",
+   "lens": "mukherjea",
+   "book": "Coffee Can Investing",
+   "title": "The Coffee Can Quantitative Filter",
+   "metric_focus": "10-Year Revenue Growth & Return on Capital Employed (ROCE)",
+   "baseline": "Annual Revenue Growth ≥ 10.0% AND Pre-Tax ROCE ≥ 15.0% (consistently over 10 years)",
+   "source_text": "Businesses that sustain double-digit top-line expansion while generating returns on capital well above their cost of capital demonstrate both market dominance and disciplined capital allocation.",
+   "display_text": "Businesses that sustain double-digit top-line expansion while generating returns on capital well above their cost of capital demonstrate both market dominance and disciplined capital allocation.",
+   "softened": false
+  },
+  {
+   "id": "mukherjea-4.2",
+   "lens": "mukherjea",
+   "book": "Coffee Can Investing",
+   "title": "Capital Allocation & Competitive Advantage Period (CAP)",
+   "metric_focus": "Reinvestment Rate & Cash Conversion",
+   "baseline": "Operating Cash Flow / EBITDA ≥ 70%–80%",
+   "source_text": "Long-term compounding occurs when a franchise reinvests free cash flows back into high-ROCE core operations rather than unrelated diversification or value-dilutive acquisitions.",
+   "display_text": "Long-term compounding occurs when a franchise reinvests free cash flows back into high-ROCE core operations rather than unrelated diversification or value-dilutive acquisitions.",
+   "softened": false
+  },
+  {
+   "id": "mukherjea-4.3",
+   "lens": "mukherjea",
+   "book": "Coffee Can Investing",
+   "title": "Forensic Accounting & Governance Hygiene",
+   "metric_focus": "Cash Flow vs. Reported Profit Alignment",
+   "baseline": "Cumulative Cash Flow from Operations matching Cumulative Net Profit",
+   "source_text": "High reported margins must be backed by actual cash collection on the balance sheet, ensuring earnings quality and transparent corporate governance.",
+   "display_text": "High reported margins must be backed by actual cash collection on the balance sheet, ensuring earnings quality and transparent corporate governance.",
+   "softened": false
+  }
+ ]
+}

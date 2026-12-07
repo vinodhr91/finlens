@@ -1,0 +1,91 @@
+{
+ "company": "SYNTH (tests/fixtures/synthetic.py)",
+ "tolerance_rel": 0.005,
+ "cases": [
+  {
+   "metric_key": "pe",
+   "expected": 12.851442980984382,
+   "how": "50 / (0.15*259.374/10)"
+  },
+  {
+   "metric_key": "pe_x_pb",
+   "expected": 64.25721490492191,
+   "how": "P/E x (50 / (100/10))"
+  },
+  {
+   "metric_key": "debt_to_equity",
+   "expected": 0.5,
+   "how": "(40+10)/100"
+  },
+  {
+   "metric_key": "current_ratio",
+   "expected": 2.0,
+   "how": "60/30"
+  },
+  {
+   "metric_key": "net_loss_years",
+   "expected": 1.0,
+   "how": "FY2017 only, within FY2016-FY2025"
+  },
+  {
+   "metric_key": "roe_range",
+   "expected": -0.05,
+   "how": "lowest ROE FY2016-25 = FY2017 -5/100"
+  },
+  {
+   "metric_key": "operating_margin_trend",
+   "expected": 0.2,
+   "how": "20% every year"
+  },
+  {
+   "metric_key": "fcf_to_sales",
+   "expected": 0.1538554328942953,
+   "how": "(NI+5-4)/revenue FY2025"
+  },
+  {
+   "metric_key": "eps_cagr_5y",
+   "expected": 0.10000000000000009,
+   "how": "(EPS25/EPS20)^(1/5)-1 = 10%"
+  },
+  {
+   "metric_key": "peg",
+   "expected": 1.285144298098437,
+   "how": "P/E / 10"
+  },
+  {
+   "metric_key": "inventory_vs_sales",
+   "expected": -0.05,
+   "how": "inventory +5% vs revenue +10%"
+  },
+  {
+   "metric_key": "net_cash",
+   "expected": 0.0,
+   "how": "30+20-50"
+  },
+  {
+   "metric_key": "revenue_growth_min",
+   "expected": 0.1,
+   "how": "10% every year"
+  },
+  {
+   "metric_key": "roce_min",
+   "expected": 0.12941176470588237,
+   "how": "lowest = FY2016: 0.2*110/(200-30)"
+  },
+  {
+   "metric_key": "ocf_to_ebitda",
+   "expected": 0.7719780802505589,
+   "how": "(NI+5)/(OpInc+5)"
+  },
+  {
+   "metric_key": "cfo_to_profit",
+   "expected": 1.2084918688855393,
+   "how": "sum(NI+5)/sum(NI), FY2016-25"
+  },
+  {
+   "metric_key": "market_cap",
+   "expected": 500.0,
+   "how": "50 x 10 shares"
+  }
+ ]
+}
